@@ -1,0 +1,28 @@
+# Render Blueprint: deploys the MPOS API from the server/ folder.
+# Render dashboard > New > Blueprint > pick this repo. It asks for DATABASE_URL.
+services:
+  - type: web
+    name: mpos-api
+    runtime: node
+    plan: free
+    region: frankfurt          # closest Render region to Rwanda
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL       # MongoDB Atlas connection string, entered in the dashboard
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true     # Render creates a random secret
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: REPORT_TIMEZONE
+        value: Africa/Kigali

@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Isoko POS",
+    "slug": "erneste",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4F6F8",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "rw.kigalimarket.pos"
+    },
+    "android": {
+      "package": "rw.kigalimarket.pos",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B6E4F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-sharing",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Isoko POS to use the camera to scan product barcodes.",
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B6E4F"
+        }
+      ],
+      "expo-localization"
+    ],
+    "owner": "ernestentezirizaza1s-team",
+    "extra": {
+      "eas": {
+        "projectId": "1c5dc24f-c934-414e-a3a4-3f9cda5ae940"
+      }
+    }
+  }
+}
