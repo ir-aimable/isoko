@@ -1,7 +1,7 @@
 # Render Blueprint: the Isoko POS API plus a managed PostgreSQL database.
 # Render dashboard > New > Blueprint > pick this repository.
 databases:
-  - name: mount kidali-db
+  - name: isoko-pos-db
     plan: free
     region: frankfurt          # closest Render region to Rwanda
     databaseName: isoko_pos
@@ -9,7 +9,7 @@ databases:
 
 services:
   - type: web
-    name: mount kigali-api
+    name: isoko pos-api
     runtime: node
     plan: free
     region: frankfurt
